@@ -1,2 +1,65 @@
-# fNIRS-Touch-and-Infant-Neural-Cardiac-Responses
-fNIRS-Touch-and-Infant-Neural-Cardiac-Responses
+# Maternal Touch and Infant Neural/Cardiac Responses (fNIRS)
+
+Repository containing partial analysis scripts, pipeline documentation, sample raw recordings, and final result tables for the manuscript:
+
+**[Manuscript Title]**  
+*Authors: [Author 1, Author 2, ...]*  
+*Submitted to Imaging Neuroscience*
+
+---
+
+## Code & Data Availability Notice (Partial Availability)
+
+This repository provides **partial code availability** alongside complete processed result tables and a raw data sample. The MATLAB scripts shared here contain the core methodological implementations (excerpts cleaned from working laboratory scripts) corresponding to Section 2.3 (*Data Analysis*) of the manuscript.
+
+They are intended for **methodological transparency and inspection** rather than one-click automated execution, as the full local preprocessing environment relies on institutional directory structures, custom `.lob` data wrappers, and external HomER2 / `fNIRS_toolbox` dependencies. Complete channel-, ROI-, and cardiac-level result tables (`data/results/`) are provided so all group-level statistical findings reported in the manuscript can be independently verified.
+
+---
+
+## Study Overview
+
+This study investigates how 6-month-old infants process CT-targeted affective touch delivered by either their mother or an unfamiliar woman, combining functional near-infrared spectroscopy (fNIRS) neural responses (28 channels, *N* = 55) with fNIRS-derived cardiac estimates (heart rate and heart rate variability, *N* = 52).
+
+---
+
+## Analysis Pipeline Flowchart
+
+```text
+Raw Recordings (.nirs / .lob) + Validated Triggers (MC_triggers)
+   │
+   ▼
+[step00_preProcessing_Combine_Records_and_Triggers.m]
+   • Combine individual files, fix negative intensities, map Mother (col 1) & Unfamiliar (col 2) triggers
+   │
+   ▼
+[step01_OD_Motion_Correction_to_Concentrations.m]
+   • Convert intensity → Optical Density (OD)
+   • Motion correction: TDDR + Wavelet decomposition (IQR = 1)
+   • Convert OD → HbO / HbR concentrations (modified Beer–Lambert law, DPF = 6)
+   │
+   ├──────────────────────────────────────────────────────────────┐
+   │ (Neural branch: 0.5 Hz low-pass filter + linear detrending)  │ (Cardiac branch: prior to 0.5 Hz low-pass)
+   ▼                                                              ▼
+[step02_Channel_and_Subject_Selection_by_SCI.m]         [step06_HR_HRV.m]
+   • Compute Scalp Coupling Index (1.33–3.0 Hz)            • Bandpass filter HbO (1.5–4.0 Hz, 4th-order Butterworth)
+   • Exclude channels with SCI < 0.7                       • Remove spikes (> 5 × MAD)
+   • Exclude infants with < 2/3 good channels (N = 55)     • Welch PSD (10 s window, 0.1 s step) → HR median & HRV (P95 − P5)
+   │                                                       • Paired t-tests Mother vs. Unfamiliar (N = 52)
+   ├──────────────────────────────┐                               │
+   ▼                              ▼                               ▼
+[step03_Block-averaged_HR_and_Cohen.m]   [step04_Block_concatenation_and_GLM_analysis.m]   data/results/6MBB_HRV.xlsx
+   • Block-averaged HRF (−3 to +25 s)       • Mean-align & concatenate task blocks           figures/HRV.png
+   • Channel-level Cohen's d                • GLM with AR prewhitening + IRLS robust fit
+   │                                        • Subject & group contrast (Mother > Unfamiliar)
+   ▼                                        │
+data/results/6MBB_HRF_Active_Cohen.xlsx     ▼
+                                         data/results/6MBB_betas_GLM.xlsx
+                                            │
+                                            ▼
+                                         [step05_ROI-level_and_GLM_contrast.m]
+                                            • Aggregate channels into anatomical ROIs (L, R, Bilateral)
+                                            • Weighted linear regression & one-tailed group t-tests
+                                            │
+                                            ▼
+                                         data/results/6MBB_betas_GLM_by_ROI.xlsx
+R
