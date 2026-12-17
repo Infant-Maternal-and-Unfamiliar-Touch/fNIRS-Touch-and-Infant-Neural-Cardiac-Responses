@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use these scripts, documentation, or result tables, please cite this repository and the associated manuscript."
+title: "Whose Touch Is It? Infant Cortical and Cardiac Responses to Perceived Maternal and Unfamiliar Touch — Partial Analysis Code and Result Tables"
+type: software
+authors:
+  - family-names: "Ribeiro"
+    given-names: "Camila Fragoso"
+    email: "camimomila@gmail.com"
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: "Campos"
+    given-names: "Lívia Branco"
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: "Oliveira"
+    given-names: "Isabela Macen Petrovitch de"
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: "Francischelli"
+    given-names: "Isabella Germinhasi"
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: "Gomes"
+    given-names: "Valentina Franco"
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: "Blanco"
+    given-names: "Borja"
+    affiliation: "University of Cambridge"
+  - family-names: "Lloyd-Fox"
+    given-names: "Sarah"
+    affiliation: "University of Cambridge"
+  - family-names: "Oliveira"
+    given-names: "Rogério de"
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: "Novi"
+    given-names: "Sergio Luiz"
+    affiliation: "University of Maryland School of Medicine"
+  - family-names: "Mesquita"
+    given-names: "Rickson Coelho"
+    affiliation: "University of Birmingham"
+  - family-names: "Osório"
+    given-names: "Ana Alexandra Caldas"
+    affiliation: "Mackenzie Presbyterian University"
+repository-code: "https://github.com/<seu-usuario>/<nome-do-repositorio>"
+license: MIT
+keywords:
+  - fNIRS
+  - Maternal Touch
+  - C-Tactile afferents
+  - Infancy
+  - Heart Rate Variability
+  - GLM
+preferred-citation:
+  type: article
+  title: "Whose Touch Is It? Infant Cortical and Cardiac Responses to Perceived Maternal and Unfamiliar Touch"
+  authors:
+    - family-names: "Ribeiro"
+      given-names: "Camila Fragoso"
+    - family-names: "Campos"
+      given-names: "Lívia Branco"
+    - family-names: "Oliveira"
+      given-names: "Isabela Macen Petrovitch de"
+    - family-names: "Francischelli"
+      given-names: "Isabella Germinhasi"
+    - family-names: "Gomes"
+      given-names: "Valentina Franco"
+    - family-names: "Blanco"
+      given-names: "Borja"
+    - family-names: "Lloyd-Fox"
+      given-names: "Sarah"
+    - family-names: "Oliveira"
+      given-names: "Rogério de"
+    - family-names: "Novi"
+      given-names: "Sergio Luiz"
+    - family-names: "Mesquita"
+      given-names: "Rickson Coelho"
+    - family-names: "Osório"
+      given-names: "Ana Alexandra Caldas"
+  journal: "Imaging Neuroscience"
+  year: 2026
+  notes: "Submitted manuscript; DOI to be added upon publication."
