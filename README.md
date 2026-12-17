@@ -1,28 +1,32 @@
-# Maternal Touch and Infant Neural/Cardiac Responses (fNIRS)
+# Whose Touch Is It? Infant Cortical and Cardiac Responses to Perceived Maternal and Unfamiliar Touch
 
-Repository containing partial analysis scripts, pipeline documentation, sample raw recordings, and final result tables for the manuscript:
+**Authors**: *Camila Fragoso Ribeiroa, Lívia Branco Camposa, Isabela Macen Petrovitch de
+Oliveiraa, Isabella Germinhasi Francischellia, Valentina Franco Gomesa, Borja Blancob, Sarah
+Lloyd-Foxb, Rogério de Oliveirac, Sergio Luiz Novid, Rickson Coelho Mesquitae, Ana
+Alexandra Caldas Osório*
 
-**[Manuscript Title]**  
-*Authors: [Author 1, Author 2, ...]*  
-*Submitted to Imaging Neuroscience*
+**Corresponding author**: Camila Fragoso Ribeiro – camimomila@gmail.com
 
 ---
+
+Repository containing partial analysis scripts, pipeline documentation, sample raw recordings, and final result tables for the manuscript (*submitted to Imaging Neuroscience*).
+
+<br>
+<br>
 
 ## Code & Data Availability Notice (Partial Availability)
 
 This repository provides **partial code availability** alongside complete processed result tables and a raw data sample. The MATLAB scripts shared here contain the core methodological implementations (excerpts cleaned from working laboratory scripts) corresponding to Section 2.3 (*Data Analysis*) of the manuscript.
 
-They are intended for **methodological transparency and inspection** rather than one-click automated execution, as the full local preprocessing environment relies on institutional directory structures, custom `.lob` data wrappers, and external HomER2 / `fNIRS_toolbox` dependencies. Complete channel-, ROI-, and cardiac-level result tables (`data/results/`) are provided so all group-level statistical findings reported in the manuscript can be independently verified.
-
----
+They are intended for **methodological transparency and inspection** rather than automated execution, as the full local preprocessing environment relies on institutional directory structures, custom `.lob` data wrappers, and external HomER2 / `fNIRS_toolbox` dependencies. Complete channel-, ROI-, and cardiac-level result tables (`data/results/`) are provided so all group-level statistical findings reported in the manuscript can be independently verified. Access to the complete working scripts and full de-identified dataset can be provided upon reasonable request to the corresponding author, subject to institutional ethics approval and data-sharing restrictions.
 
 ## Study Overview
 
 This study investigates how 6-month-old infants process CT-targeted affective touch delivered by either their mother or an unfamiliar woman, combining functional near-infrared spectroscopy (fNIRS) neural responses (28 channels, *N* = 55) with fNIRS-derived cardiac estimates (heart rate and heart rate variability, *N* = 52).
 
----
+**Keywords**: Maternal Touch; C-Tactile afferents; fNIRS; Heart Rate; Infancy
 
-## Analysis Pipeline Flowchart
+## Analysis Pipeline  
 
 ```text
 Raw Recordings (.nirs / .lob) + Validated Triggers (MC_triggers)
@@ -62,4 +66,46 @@ data/results/6MBB_HRF_Active_Cohen.xlsx     ▼
                                             │
                                             ▼
                                          data/results/6MBB_betas_GLM_by_ROI.xlsx
-R
+```
+---
+
+## Repository Content
+
+```text
+.
+├── README.md
+├── CODEBOOK.md                 # Description of all variables, sheets, and ROI mappings
+├── CITATION.cff                # Citation metadata for GitHub / Zenodo DOI
+├── LICENSE                     # Licensing terms for code and data
+├── scripts/
+│   ├── step00_preProcessing_Combine_Records_and_Triggers.m
+│   ├── step01_OD_Motion_Correction_to_Concentrations.m
+│   ├── step02_Channel_and_Subject_Selection_by_SCI.m
+│   ├── step03_Block-averaged_HR_and_Cohen.m
+│   ├── step04_Block_concatenation_and_GLM_analysis.m
+│   ├── step05_ROI-level_and_GLM_contrast.m
+│   ├── step06_HR_HRV.m
+│   └── helpers/
+│       ├── ComputeScalpCouplingIndex_by_block.m
+│       ├── GLM_Stats_Contrast.m
+│       ├── GLM_WithPrewhiteningRobustFit.m
+│       ├── channels_names.xlsx
+│       └── ROI.xlsx
+├── data/
+│   ├── sample/                 # Raw sample recordings for 3 infants (.nirs / .lob)
+│   │   ├── 6MBB001.nirs / .lob
+│   │   ├── 6MBB002.nirs / .lob
+│   │   └── 6MBB007.nirs / .lob
+│   └── results/                # Final computed tables reported in the manuscript
+│       ├── 6MBB_HRF_Active_Cohen.xlsx
+│       ├── 6MBB_betas_GLM.xlsx
+│       ├── 6MBB_betas_GLM_by_ROI.xlsx
+│       └── 6MBB_HRV.xlsx
+└── figures/
+    └── HRV.png                 # Group comparison of HRV (P95 − P5) between conditions
+```
+## Software & Dependencies
+
+- MATLAB (with Signal Processing, Statistics and Machine Learning, and Wavelet Toolboxes)
+- HomER2 & custom fNIRS_toolbox routines (e.g., hmrMotionCorrectTDDR_adapted, fnirs class, WeightLinearGroupAnalysis)
+
