@@ -106,3 +106,4 @@ Cardiac estimates derived from HbO signals (1.5–4.0 Hz bandpass) via Welch's p
   * **MTG:** Channels 7–11 (LH), 21–25 (RH)
   * **TPJ:** Channels 12 & 14 (LH), 26 & 28 (RH)
   * **pSTS:** Channels 10 & 13 (LH), 24 & 27 (RH)
+* **cw_nirs**: raw .nirs files are converted to MATLAB class cw_nirs to be processed. 
