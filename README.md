@@ -67,7 +67,6 @@ data/results/6MBB_HRF_Active_Cohen.xlsx     ▼
                                             ▼
                                          data/results/6MBB_betas_GLM_by_ROI.xlsx
 ```
----
 
 ## Repository Content
 
@@ -103,6 +102,7 @@ data/results/6MBB_HRF_Active_Cohen.xlsx     ▼
 └── figures/
     └── HRV.png                 # Group comparison of HRV (P95 − P5) between conditions
 ```
+
 ## Software & Dependencies
 
 - MATLAB (with Signal Processing, Statistics and Machine Learning, and Wavelet Toolboxes)
