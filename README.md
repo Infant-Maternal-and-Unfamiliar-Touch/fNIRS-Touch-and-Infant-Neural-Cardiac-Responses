@@ -20,7 +20,7 @@ This repository provides **partial code availability** alongside complete proces
 
 The data are not publicly available because participants did not consent to public data sharing (CAEE: 02631818.1.0000.0084). Altought, access to the complete working scripts and full de-identified dataset can be provided upon reasonable request to the corresponding author, subject to institutional ethics approval and data-sharing restrictions.
 
-## Study Overview
+## Overview
 
 This study investigates how 6-month-old infants process CT-targeted affective touch delivered by either their mother or an unfamiliar woman, combining functional near-infrared spectroscopy (fNIRS) neural responses (28 channels, *N* = 55) with fNIRS-derived cardiac estimates (heart rate and heart rate variability, *N* = 52).
 
