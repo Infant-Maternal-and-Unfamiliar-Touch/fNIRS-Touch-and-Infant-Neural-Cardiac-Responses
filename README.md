@@ -1,4 +1,5 @@
 # Whose Touch Is It? Infant Cortical and Cardiac Responses to Perceived Maternal and Unfamiliar Touch
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25388947.svg)](https://doi.org/10.5281/zenodo.25388947)
 
 **Authors**: *Camila Fragoso Ribeiro, Lívia Branco Campos, Isabela Macen Petrovitch de
 Oliveira, Isabella Germinhasi Francischelli, Valentina Franco Gomes, Borja Blanco, Sarah
