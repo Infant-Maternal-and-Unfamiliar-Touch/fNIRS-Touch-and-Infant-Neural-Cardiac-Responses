@@ -37,7 +37,7 @@ authors:
   - family-names: "Osório"
     given-names: "Ana Alexandra Caldas"
     affiliation: "Mackenzie Presbyterian University"
-repository-code: "https://github.com/<seu-usuario>/<nome-do-repositorio>"
+repository-code: "https://github.com/Infant-Maternal-and-Unfamiliar-Touch/fNIRS-Touch-and-Infant-Neural-Cardiac-Responses"
 license: MIT
 keywords:
   - fNIRS
@@ -73,5 +73,5 @@ preferred-citation:
     - family-names: "Osório"
       given-names: "Ana Alexandra Caldas"
   journal: "Imaging Neuroscience"
-  year: 2026
+  year: 2027
   notes: "Submitted manuscript; DOI to be added upon publication."
