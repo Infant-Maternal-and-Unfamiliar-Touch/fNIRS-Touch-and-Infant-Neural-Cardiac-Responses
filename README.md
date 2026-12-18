@@ -1,24 +1,24 @@
 # Whose Touch Is It? Infant Cortical and Cardiac Responses to Perceived Maternal and Unfamiliar Touch
 
-**Authors**: *Camila Fragoso Ribeiroa, Lívia Branco Camposa, Isabela Macen Petrovitch de
-Oliveiraa, Isabella Germinhasi Francischellia, Valentina Franco Gomesa, Borja Blancob, Sarah
-Lloyd-Foxb, Rogério de Oliveirac, Sergio Luiz Novid, Rickson Coelho Mesquitae, Ana
+**Authors**: *Camila Fragoso Ribeiro, Lívia Branco Campos, Isabela Macen Petrovitch de
+Oliveira, Isabella Germinhasi Francischelli, Valentina Franco Gomes, Borja Blanco, Sarah
+Lloyd-Fox, Rogério de Oliveira, Sergio Luiz Novi, Rickson Coelho Mesquita, Ana
 Alexandra Caldas Osório*
 
 **Corresponding author**: Camila Fragoso Ribeiro – camimomila@gmail.com
 
 ---
 
-Repository containing partial analysis scripts, pipeline documentation, sample raw recordings, and final result tables for the manuscript (*submitted to Imaging Neuroscience*).
+Repository containing partial analysis scripts, pipeline documentation, sample raw recordings, and final result tables for the paper *"Whose Touch Is It? Infant Cortical and Cardiac Responses to Perceived Maternal and Unfamiliar Touch"*.
 
 <br>
 <br>
 
 ## Code & Data Availability Notice (Partial Availability)
 
-This repository provides **partial code availability** alongside complete processed result tables and a raw data sample. The MATLAB scripts shared here contain the core methodological implementations (excerpts cleaned from working laboratory scripts) corresponding to Section 2.3 (*Data Analysis*) of the manuscript.
+This repository provides **partial code availability** alongside complete processed result tables and a raw data sample. The MATLAB scripts shared here contain the core methodological implementations (excerpts cleaned from working laboratory scripts) corresponding to *Data Analysis* section of the paper. They are intended for **methodological transparency and inspection** rather than automated execution, as the full local preprocessing environment relies on institutional directory structures, custom `.lob` data wrappers, and external HomER2 / `fNIRS_toolbox` dependencies. Complete channel-, ROI-, and cardiac-level result tables (`data/results/`) are provided so all group-level statistical findings reported in the manuscript can be independently verified. 
 
-They are intended for **methodological transparency and inspection** rather than automated execution, as the full local preprocessing environment relies on institutional directory structures, custom `.lob` data wrappers, and external HomER2 / `fNIRS_toolbox` dependencies. Complete channel-, ROI-, and cardiac-level result tables (`data/results/`) are provided so all group-level statistical findings reported in the manuscript can be independently verified. Access to the complete working scripts and full de-identified dataset can be provided upon reasonable request to the corresponding author, subject to institutional ethics approval and data-sharing restrictions.
+The data are not publicly available because participants did not consent to public data sharing (CAEE: 02631818.1.0000.0084). Altought, access to the complete working scripts and full de-identified dataset can be provided upon reasonable request to the corresponding author, subject to institutional ethics approval and data-sharing restrictions.
 
 ## Study Overview
 
@@ -90,12 +90,11 @@ data/results/6MBB_HRF_Active_Cohen.xlsx     ▼
 │       ├── GLM_Stats_Contrast.m
 │       ├── GLM_WithPrewhiteningRobustFit.m
 │       ├── channels_names.xlsx
+│       ├── cw_nirs.m
 │       └── ROI.xlsx
 ├── data/
-│   ├── sample/                 # Raw sample recordings for 3 infants (.nirs / .lob)
-│   │   ├── 6MBB001.nirs / .lob
-│   │   ├── 6MBB002.nirs / .lob
-│   │   └── 6MBB007.nirs / .lob
+│   ├── sample/                 # synthetic sample recordings for 1 infants (.nirs / .lob)
+│   │   └── sample_synthetic_001.nirs / .lob
 │   └── results/                # Final computed tables reported in the manuscript
 │       ├── 6MBB_HRF_Active_Cohen.xlsx
 │       ├── 6MBB_betas_GLM.xlsx
